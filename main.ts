@@ -27,20 +27,28 @@ const CAPS = {
   app_max_bytes: 16_777_216,
 };
 
+function copyTree(srcName, outName) {
+  const src = join(repoRoot, srcName);
+  if (!existsSync(src)) return false;
+  const dest = join(outDir, outName);
+  mkdirSync(dest, { recursive: true });
+  cpSync(src, dest, { recursive: true });
+  return true;
+}
+
 function handIn() {
   mkdirSync(outDir, { recursive: true });
-  cpSync(join(repoRoot, 'app'), join(outDir, 'app'), { recursive: true });
-
-  const shotsDir = join(outDir, 'screenshots');
-  mkdirSync(shotsDir, { recursive: true });
-  if (existsSync(join(repoRoot, 'screenshots'))) {
-    cpSync(join(repoRoot, 'screenshots'), shotsDir, { recursive: true });
-  }
-
+  copyTree('app', 'app');
+  copyTree('screenshots', 'screenshots');
   const dossier = buildDossier(outDir, CAPS);
   writeFileSync(join(outDir, 'dossier.json'), dossier);
   return dossier;
 }
 
-handIn();
-console.log(`Wrote ${outDir}/app, ${outDir}/screenshots and ${outDir}/dossier.json`);
+try {
+  handIn();
+  console.log(`Wrote ${outDir}/app, ${outDir}/screenshots and ${outDir}/dossier.json`);
+} catch (err) {
+  console.error(`hand-in failed: ${err.message}`);
+  process.exit(1);
+}
