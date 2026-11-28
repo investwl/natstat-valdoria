@@ -1,0 +1,155 @@
+/* Valdoria Statistical Office — original stylesheet. Palette: deep teal + amber on cool slate. */
+
+:root {
+  --teal: #0f6e64;
+  --teal-dark: #0a4a44;
+  --amber: #e0a020;
+  --ink: #1b2733;
+  --slate: #55636f;
+  --line: #d8dfe4;
+  --paper: #f5f7f8;
+  --card: #ffffff;
+  --radius: 10px;
+  --shadow: 0 1px 2px rgba(20, 40, 50, 0.06), 0 4px 14px rgba(20, 40, 50, 0.05);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+a { color: var(--teal); }
+
+.skip {
+  position: absolute; left: -9999px; top: 0; background: var(--teal); color: #fff;
+  padding: 8px 14px; border-radius: 0 0 6px 0; z-index: 10;
+}
+.skip:focus { left: 0; }
+
+/* Masthead */
+.masthead { background: var(--teal-dark); color: #fff; padding: 14px 0; }
+.masthead .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; }
+.crest {
+  width: 44px; height: 44px; border-radius: 9px; background: var(--amber); color: var(--teal-dark);
+  display: grid; place-items: center; font-weight: 800; font-size: 17px; letter-spacing: 0.5px;
+}
+.brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+.brand-text strong { font-size: 17px; }
+.brand-text span { font-size: 12.5px; color: #b9d6d1; }
+
+.menu-btn {
+  display: none; background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 8px; padding: 8px 14px; font-size: 15px; cursor: pointer;
+}
+
+/* Nav */
+.nav { background: var(--teal); position: sticky; top: 0; z-index: 5; box-shadow: var(--shadow); }
+.nav-inner { display: flex; gap: 4px; overflow-x: auto; }
+.nav a {
+  color: #eaf5f3; text-decoration: none; padding: 12px 14px; font-size: 15px; font-weight: 500;
+  white-space: nowrap; border-bottom: 3px solid transparent;
+}
+.nav a:hover { background: rgba(255, 255, 255, 0.08); }
+.nav a[aria-current="page"] { border-bottom-color: var(--amber); color: #fff; }
+
+/* Main */
+main { padding: 26px 20px 40px; min-height: 60vh; }
+.page-title { font-size: 28px; margin: 0 0 6px; }
+.page-sub { color: var(--slate); margin: 0 0 22px; font-size: 16px; }
+
+.section-label {
+  font-size: 12px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--teal);
+  font-weight: 700; margin: 0 0 10px;
+}
+
+/* Cards */
+.grid { display: grid; gap: 18px; }
+.grid-2 { grid-template-columns: 1fr 1fr; }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 18px 20px; box-shadow: var(--shadow);
+}
+.card h3 { margin: 0 0 4px; font-size: 17px; }
+.src { font-size: 12.5px; color: var(--slate); margin: 10px 0 0; }
+.src b { color: var(--teal-dark); }
+
+/* Stat tiles */
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 16px 18px; box-shadow: var(--shadow); border-top: 4px solid var(--teal); }
+.stat .k { font-size: 13px; color: var(--slate); font-weight: 600; }
+.stat .v { font-size: 30px; font-weight: 750; color: var(--teal-dark); line-height: 1.15; margin: 4px 0 2px; }
+.stat .d { font-size: 13px; color: var(--slate); }
+.stat.amber { border-top-color: var(--amber); }
+.stat.amber .v { color: #9a6a08; }
+
+/* Charts */
+.chart { width: 100%; height: auto; display: block; }
+.chart .grid { stroke: #e7ecef; stroke-width: 1; }
+.chart .tick { font-size: 12px; fill: var(--slate); }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px; font-size: 13px; color: var(--slate); }
+.legend .lg { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.bar-label { font-size: 13px; fill: var(--ink); }
+.bar { fill: var(--teal); }
+.bar-value { font-size: 13px; fill: var(--slate); }
+
+.donut-wrap { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+.donut { width: 200px; height: 200px; flex: 0 0 auto; }
+.donut-c { font-size: 26px; font-weight: 700; fill: var(--teal-dark); text-anchor: middle; }
+.donut-s { font-size: 13px; fill: var(--slate); text-anchor: middle; }
+.donut-legend { display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+.donut-legend .dr { display: flex; align-items: center; gap: 8px; }
+.donut-legend i { width: 12px; height: 12px; border-radius: 3px; }
+.donut-legend b { margin-left: auto; padding-left: 10px; }
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+th { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--slate); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+tbody tr:hover { background: #f0f6f5; }
+.up { color: #157a3c; font-weight: 600; }
+.down { color: #b23a2f; font-weight: 600; }
+.flat { color: var(--slate); }
+
+/* Quick links */
+.quick a {
+  display: block; text-decoration: none; color: inherit; background: var(--card);
+  border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow);
+  border-left: 4px solid var(--teal);
+}
+.quick a:hover { border-left-color: var(--amber); }
+.quick h3 { margin: 0 0 4px; font-size: 16px; color: var(--teal-dark); }
+.quick p { margin: 0; font-size: 13.5px; color: var(--slate); }
+
+.note { background: #fff8e8; border: 1px solid #f0dca8; border-radius: var(--radius); padding: 12px 16px; font-size: 14px; }
+
+.foot { background: var(--ink); color: #c3ccd3; padding: 24px 0; font-size: 13.5px; margin-top: 20px; }
+.foot .wrap p { margin: 0 0 8px; }
+.foot strong { color: #fff; }
+
+/* Phone */
+@media (max-width: 760px) {
+  .menu-btn { display: inline-block; }
+  .nav { display: none; }
+  .nav.open { display: block; }
+  .nav-inner { flex-direction: column; overflow: visible; }
+  .nav a { border-bottom: 1px solid rgba(255, 255, 255, 0.15); }
+  .nav a[aria-current="page"] { border-bottom: 1px solid var(--amber); }
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .page-title { font-size: 24px; }
+  .stat .v { font-size: 26px; }
+  .wrap { padding: 0 14px; }
+  main { padding: 20px 14px 32px; }
+}
